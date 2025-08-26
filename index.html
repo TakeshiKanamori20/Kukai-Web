@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>空海100の名言</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container" role="main">
+    <!-- ナビゲーションバー -->
+    <nav class="navbar" role="navigation" aria-label="メインナビゲーション">
+      <button id="home-btn" class="nav-btn" aria-label="ホーム画面">
+        <span>Home🏠</span>
+      </button>
+      <button id="list-btn" class="nav-btn" aria-label="一覧画面">
+        <span>一覧📋</span>
+      </button>
+      <button id="settings-btn" class="nav-btn" aria-label="設定画面">
+        <span>設定⚙️</span>
+      </button>
+    </nav>
+
+    <!-- ホーム画面 -->
+    <section id="home-screen" class="screen active" role="region" aria-label="ホーム画面">
+      <h1 class="app-title">空海100の名言</h1>
+      <div class="quote-card" id="today-quote">
+        <p class="quote-text" id="today-quote-text">読み込み中…</p>
+        <p class="quote-source" id="today-quote-source"></p>
+        <div class="quote-tags" id="today-quote-tags"></div>
+        <button id="play-speech-home" type="button" aria-label="音声で聴く">音声で聴く🔊</button>
+      </div>
+      <div class="home-actions">
+        <button id="random-btn" class="btn-primary" aria-label="ランダム名言を表示">ランダム</button>
+        <button id="favorite-btn" class="btn-secondary" aria-label="お気に入り名言を表示">お気に入り</button>
+        <button id="search-home-btn" class="btn-secondary" aria-label="検索画面へ">検索</button>
+      </div>
+    </section>
+
+    <!-- 一覧画面 -->
+    <section id="list-screen" class="screen" role="region" aria-label="名言一覧">
+      <h2>名言一覧</h2>
+      <div class="search-container">
+        <input type="text" id="list-search" placeholder="検索キーワードを入力" aria-label="検索">
+        <select id="tag-filter" aria-label="タグで絞り込み">
+          <option value="">すべてのタグ</option>
+        </select>
+      </div>
+      <ul id="quote-list" class="quote-list" role="list"></ul>
+    </section>
+
+    <!-- 詳細画面 -->
+    <section id="detail-screen" class="screen" role="region" aria-label="名言詳細">
+      <div class="quote-detail-card">
+        <p class="detail-quote" id="detail-quote-text"></p>
+        <p class="detail-source" id="detail-quote-source"></p>
+        <div class="detail-tags" id="detail-quote-tags"></div>
+        <div class="detail-actions">
+          <button id="toggle-favorite" class="btn-secondary" aria-label="お気に入り切り替え">お気に入り❤️</button>
+          <button id="share-image" class="btn-primary" aria-label="画像として共有">　画像として共有🖼️</button>
+          <button id="play-speech" type="button" aria-label="音声で聴く">音声で聴く🔊</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 設定画面 -->
+    <section id="settings-screen" class="screen" role="region" aria-label="設定">
+      <h2>設定</h2>
+      <div class="setting-item">
+        <label for="font-size">フォントサイズ:</label>
+        <input type="range" id="font-size" min="12" max="24" value="16" aria-label="フォントサイズ調整">
+        <span id="font-size-value">16px</span>
+      </div>
+      <div class="setting-item">
+        <label for="notification-toggle">毎朝8:00に名言を通知する</label>
+        <input type="checkbox" id="notification-toggle" aria-label="通知設定">
+      </div>
+      <div class="setting-item">
+        <label for="theme-toggle">ダークモード</label>
+        <input type="checkbox" id="theme-toggle" aria-label="テーマ設定">
+      </div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
